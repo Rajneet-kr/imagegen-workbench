@@ -1,0 +1,60 @@
+profiles:
+  P0:
+    name: "Baseline FP32"
+    dtype: fp32
+    tf32_matmul: false
+    tf32_cudnn: false
+    matmul_precision: highest
+    attention: vanilla
+    vae_slicing: false
+    vae_tiling: false
+    cpu_offload: none
+    description: "Honest FP32 baseline: TF32 disabled, vanilla AttnProcessor"
+
+  P1b:
+    name: "FP32 + TF32 (ablation)"
+    dtype: fp32
+    tf32_matmul: true
+    tf32_cudnn: true
+    matmul_precision: high
+    attention: vanilla
+    vae_slicing: false
+    vae_tiling: false
+    cpu_offload: none
+    description: "Isolates TF32 tensor-core contribution on FP32 matmuls/convs"
+
+  P1:
+    name: "FP16 + TF32"
+    dtype: fp16
+    tf32_matmul: true
+    tf32_cudnn: true
+    matmul_precision: high
+    attention: vanilla
+    vae_slicing: false
+    vae_tiling: false
+    cpu_offload: none
+    description: "Half precision weights with vanilla attention"
+
+  P2:
+    name: "FP16 + SDPA + VAE slicing"
+    dtype: fp16
+    tf32_matmul: true
+    tf32_cudnn: true
+    matmul_precision: high
+    attention: sdpa
+    vae_slicing: true
+    vae_tiling: false
+    cpu_offload: none
+    description: "Default SD1.5 profile using PyTorch native SDPA and VAE slicing"
+
+  P3:
+    name: "P2 + model CPU offload"
+    dtype: fp16
+    tf32_matmul: true
+    tf32_cudnn: true
+    matmul_precision: high
+    attention: sdpa
+    vae_slicing: true
+    vae_tiling: false
+    cpu_offload: model
+    description: "Component-level CPU offload for tight 8 GB VRAM (SDXL-Turbo default)"

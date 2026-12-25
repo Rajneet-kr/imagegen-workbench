@@ -1,0 +1,11 @@
+model,profile,resolution,steps,status,torch_alloc_peak_mib,torch_reserved_peak_mib,nvml_used_peak_mib,nvml_vram_delta_mib,latency_ms,fits_ceiling
+biggan_deep_256,P0,256,1,ok,589.58,794.0,1134.62,142.0,207.6,True
+biggan_deep_256,P1,256,1,ok,292.39,348.0,694.62,2.0,36.87,True
+vae_sd15,P0,512,1,ok,1099.37,2322.0,2668.62,0.0,394.95,True
+vae_sd15,P2,512,1,ok,785.32,1118.0,1464.62,0.0,247.74,True
+sd15,P0,512,25,ok,6261.65,7350.0,7698.62,0.0,8118.98,False
+sd15,P1b,512,25,ok,6261.65,7350.0,7698.62,0.0,6510.36,False
+sd15,P1,512,25,ok,3145.11,3700.0,4048.62,0.0,3627.02,True
+sd15,P2,512,25,ok,2675.17,3244.0,3592.62,0.0,2595.14,True
+sd15,P3,512,25,ok,1791.78,1970.0,2318.62,1920.0,3672.87,True
+sdxl_turbo,P3,512,2,ok,5083.22,5316.0,5666.62,5270.0,4560.44,True

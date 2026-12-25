@@ -1,0 +1,16 @@
+model_id,category,n,sharpness_lapvar_mean,color_entropy_mean
+biggan_deep_256,architecture,4,1632.695,4.7727
+biggan_deep_256,multi_object,4,3545.32,5.2367
+biggan_deep_256,portrait,4,993.11,4.2671
+biggan_deep_256,typography,4,2489.19,4.4455
+biggan_deep_256,wildlife_landscape,4,2606.785,5.5956
+sd15,architecture,4,3160.338,5.0057
+sd15,multi_object,4,225.891,3.4961
+sd15,portrait,4,797.017,4.3813
+sd15,typography,4,705.153,5.0182
+sd15,wildlife_landscape,4,995.139,5.1909
+sdxl_turbo,architecture,4,939.344,4.412
+sdxl_turbo,multi_object,4,234.08,3.4
+sdxl_turbo,portrait,4,221.256,4.5162
+sdxl_turbo,typography,4,407.416,4.3121
+sdxl_turbo,wildlife_landscape,4,351.558,4.7332

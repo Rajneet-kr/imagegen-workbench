@@ -1,0 +1,44 @@
+proxies:
+  sharpness_lapvar:
+    warn_below: 60.0
+    fail_below: 25.0
+    suggest_on_fail: over_smoothing
+  color_entropy:
+    warn_below: 3.5
+    fail_below: 2.0
+    suggest_on_fail: blob_texture
+  hough_dominance:
+    warn_below: 0.30
+    fail_below: 0.15
+    applies_to_categories: [architecture]
+    suggest_on_fail: bent_lines
+  clip_score:
+    warn_below: 0.22
+    fail_below: 0.16
+    suggest_on_fail: missing_object
+  ocr_ratio:
+    warn_below: 0.70
+    fail_below: 0.40
+    applies_to_categories: [typography]
+    suggest_on_fail: garbled_glyphs
+  saturation_clipped_frac:
+    warn_above: 0.15
+    fail_above: 0.30
+    suggest_on_fail: oversaturation
+  is_constant_or_nan:
+    suggest_on_fail: nan_output
+
+oom_ladder:
+  steps:
+    - retry_after_empty_cache
+    - enable_vae_slicing_and_tiling
+    - downscale_resolution
+    - enable_model_cpu_offload
+    - enable_sequential_cpu_offload
+  downscale_sequence: [512, 448, 384]
+
+tolerances:
+  ssim_repro_min: 0.999
+  ssim_profile_parity_min: 0.90
+  leak_tolerance_mib: 150.0
+  reserved_leak_tolerance_mib: 300.0

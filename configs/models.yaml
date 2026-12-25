@@ -1,0 +1,89 @@
+models:
+  vae_sd15:
+    family: vae
+    repo: stable-diffusion-v1-5/stable-diffusion-v1-5
+    subfolder: vae
+    latent_ch: 4
+    scale: 0.18215
+    vram_estimate_mib:
+      P0: 1700
+      P1b: 1700
+      P1: 1200
+      P2: 1200
+      P3: 1200
+
+  vae_sdxl_fix:
+    family: vae
+    repo: madebyollin/sdxl-vae-fp16-fix
+    latent_ch: 4
+    scale: 0.13025
+    vram_estimate_mib:
+      P0: 1800
+      P1b: 1800
+      P1: 1300
+      P2: 1300
+      P3: 1300
+
+  biggan_deep_256:
+    family: gan
+    repo: biggan-deep-256
+    local_dir: models/biggan-deep-256
+    dim_z: 128
+    classes: 1000
+    res: 256
+    vram_estimate_mib:
+      P0: 1000
+      P1: 700
+    imagenet_classes:
+      "groom, bridegroom": 982
+      "groom": 982
+      "scuba diver": 983
+      "ballplayer": 981
+      "palace": 698
+      "church": 497
+      "library": 624
+      "monastery": 663
+      "street sign": 919
+      "book jacket": 921
+      "dining table": 532
+      "park bench": 703
+      "tiger": 292
+      "monarch butterfly": 323
+      "monarch": 323
+      "alp": 970
+      "valley": 979
+      "lakeside": 975
+
+  sd15:
+    family: diffusion
+    repo: stable-diffusion-v1-5/stable-diffusion-v1-5
+    native_res: 512
+    default_steps: 25
+    default_cfg: 7.5
+    vram_estimate_mib:
+      P0: 6200
+      P1b: 6200
+      P1: 3600
+      P2: 3400
+      P3: 2800
+
+  sdxl_turbo:
+    family: diffusion
+    repo: stabilityai/sdxl-turbo
+    native_res: 512
+    default_steps: 2
+    default_cfg: 0.0
+    force_offload: true
+    vae_override: vae_sdxl_fix
+    vram_estimate_mib:
+      P0: 13800
+      P1b: 13800
+      P1: 7700
+      P2: 7700
+      P3: 6400
+
+aux_models:
+  clip:
+    repo: openai/clip-vit-base-patch32
+    device_policy: gpu_if_headroom_else_cpu
+    min_headroom_mib: 1024

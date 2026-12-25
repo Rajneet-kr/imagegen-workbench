@@ -1,0 +1,89 @@
+portrait:
+  title: "Photorealistic human portraits"
+  stresses: [anatomy, hands, eyes, skin_texture]
+  prompts:
+    - id: portrait_01
+      text: "studio portrait photo of an elderly fisherman, weathered skin, natural light, 85mm lens"
+    - id: portrait_02
+      text: "close-up portrait of a young woman holding a coffee cup with both hands, shallow depth of field"
+  negative: "cartoon, painting, deformed, extra fingers"
+  biggan:
+    classes: ["groom, bridegroom", "scuba diver", "ballplayer"]
+    class_indices: [982, 983, 981]
+    expected: weak
+    note: "ImageNet has no person class; BigGAN portraits are an expected failure case"
+  checks: [laplacian, clip, face_symmetry_manual]
+
+architecture:
+  title: "Architectural spaces and perspective"
+  stresses: [straight_lines, perspective, symmetry]
+  prompts:
+    - id: arch_01
+      text: "wide-angle photo of a symmetrical modern atrium with a glass ceiling and straight marble columns"
+    - id: arch_02
+      text: "interior of a library with perspective-aligned bookshelves"
+  negative: "warped, crooked, blurry, low quality"
+  biggan:
+    classes: ["palace", "church", "library", "monastery"]
+    class_indices: [698, 497, 624, 663]
+    expected: moderate
+    note: "Structure-level landmarks exist in ImageNet without fine perspective prompts"
+  checks: [hough_dominance, laplacian, clip]
+
+typography:
+  title: "Scene text and typography"
+  stresses: [glyphs, spelling, legibility]
+  prompts:
+    - id: typo_01
+      text: 'a storefront sign that reads "OPEN 24 HOURS" in red neon letters'
+      target_text: ["OPEN 24 HOURS"]
+    - id: typo_02
+      text: 'a street sign that says "MAIN STREET" on a pole'
+      target_text: ["MAIN STREET"]
+  negative: "blurry, illegible, distorted text"
+  biggan:
+    classes: ["street sign", "book jacket"]
+    class_indices: [919, 921]
+    expected: fails_text
+    note: "BigGAN produces sign-like textures with pseudo-glyphs"
+  checks: [ocr_match, laplacian, clip]
+
+multi_object:
+  title: "Multi-object attribute binding and counting"
+  stresses: [attribute_binding, color_bleed, counting, spatial_relations]
+  prompts:
+    - id: multi_01
+      text: "a red cube on the left, a blue sphere in the middle and a green pyramid on the right, on a white table"
+      attributes:
+        - ["red", "cube"]
+        - ["blue", "sphere"]
+        - ["green", "pyramid"]
+      count: 3
+    - id: multi_02
+      text: "three yellow rubber ducks and two black cats on a wooden floor"
+      count_hint:
+        duck: 3
+        cat: 2
+  negative: "merged objects, blurry, monochrome"
+  biggan:
+    classes: ["dining table", "park bench"]
+    class_indices: [532, 703]
+    expected: unsupported
+    note: "class-conditional, cannot compose objects"
+  checks: [attribute_clip, count_manual, clip]
+
+wildlife_landscape:
+  title: "Wildlife and natural landscapes"
+  stresses: [fur_detail, texture, natural_lighting]
+  prompts:
+    - id: wild_01
+      text: "a tiger resting in tall grass at golden hour, detailed fur"
+    - id: wild_02
+      text: "misty mountain valley with a lake at sunrise, wide angle landscape photo"
+  negative: "cartoon, oversaturated, blurry"
+  biggan:
+    classes: ["tiger", "monarch butterfly", "alp", "valley", "lakeside"]
+    class_indices: [292, 323, 970, 979, 975]
+    expected: strong
+    note: "ImageNet classes directly align with wildlife and natural scenes"
+  checks: [laplacian, color_entropy, clip]

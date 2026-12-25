@@ -1,0 +1,27 @@
+benchmark:
+  name: "bench_tiny_smoke"
+  seeds: [42]
+  prompts_per_category: 1
+  resolution: 256
+  batch_size: 1
+  quality_pass:
+    enabled: false
+    models: [sd15]
+    profiles:
+      sd15: [P2]
+  latency_pass:
+    enabled: true
+    category: architecture
+    models: [sd15]
+    profiles:
+      sd15: [P1, P2]
+    warmup: 1
+    repeats: 1
+    cooldown_s: 0
+    steps:
+      sd15: 1
+  ablations: {}
+  vae_pass:
+    enabled: false
+  output_dir: artifacts/bench_tiny_smoke
+  fail_fast: false

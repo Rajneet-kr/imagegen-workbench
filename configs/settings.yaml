@@ -1,0 +1,23 @@
+paths:
+  artifacts_dir: artifacts
+  data_dir: data
+  models_dir: models
+  results_dir: docs/results
+  db_path: data/studio.db
+  hf_home: E:\hf_cache
+
+offline: false
+
+vram:
+  ceiling_mib: 7000
+  safety_margin_mib: 512
+  leak_tolerance_mib: 150
+  reserved_leak_tolerance_mib: 300
+  nvml_poll_interval_ms: 50
+  throttle_clock_drop_pct: 15.0
+  throttle_temp_c: 85.0
+
+ui:
+  default_category: portrait
+  vram_refresh_s: 2.0
+  cudnn_benchmark: false

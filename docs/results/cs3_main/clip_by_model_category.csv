@@ -1,0 +1,16 @@
+model_id,category,n,clip_score_mean
+biggan_deep_256,architecture,4,0.1653
+biggan_deep_256,multi_object,4,0.1891
+biggan_deep_256,portrait,4,0.0794
+biggan_deep_256,typography,4,0.197
+biggan_deep_256,wildlife_landscape,4,0.1683
+sd15,architecture,4,0.3082
+sd15,multi_object,4,0.3448
+sd15,portrait,4,0.3475
+sd15,typography,4,0.3079
+sd15,wildlife_landscape,4,0.3303
+sdxl_turbo,architecture,4,0.3173
+sdxl_turbo,multi_object,4,0.3639
+sdxl_turbo,portrait,4,0.3547
+sdxl_turbo,typography,4,0.373
+sdxl_turbo,wildlife_landscape,4,0.3271

@@ -1,0 +1,45 @@
+categories:
+  anatomy:
+    label: "Anatomy"
+    codes:
+      extra_fingers: "More than five fingers on a hand"
+      fused_fingers: "Fingers merged or melted together"
+      asymmetric_eyes: "Mismatched eye shape, gaze, or pupil size"
+      melted_face: "Distorted or smeared facial features"
+      uncanny_skin: "Overly waxy or plastic skin texture"
+
+  geometry:
+    label: "Geometry"
+    codes:
+      bent_lines: "Curved columns, walls, or edges that should be straight"
+      inconsistent_perspective: "Conflicting vanishing points or impossible angles"
+      broken_symmetry: "Asymmetric architectural elements in symmetric scenes"
+      impossible_structure: "Floating or physically disconnected structures"
+
+  typography:
+    label: "Typography"
+    codes:
+      garbled_glyphs: "Pseudo-letters or unreadable glyph shapes"
+      wrong_text: "Misspelled or substituted words vs prompt target"
+      missing_text: "Requested sign/text absent from image"
+      mirrored_text: "Reversed or backwards characters"
+
+  attribute_binding:
+    label: "Attribute binding"
+    codes:
+      color_bleed: "Color intended for one object leaks onto another"
+      wrong_count: "Incorrect number of requested objects"
+      merged_objects: "Separate objects fused into one hybrid shape"
+      missing_object: "Requested object omitted from scene"
+      wrong_spatial_relation: "Left/right/middle placement violates prompt"
+
+  mode_collapse_artifacts:
+    label: "Mode collapse / artifacts"
+    codes:
+      repeated_samples: "Near-identical outputs across seeds (low diversity)"
+      checkerboard: "Grid or deconvolution checkerboard artifacts"
+      blob_texture: "Amorphous texture without coherent structure"
+      class_leakage: "Mixed features from unintended ImageNet classes"
+      over_smoothing: "Loss of high-frequency detail (very low Laplacian variance)"
+      oversaturation: "Clipped, neon, or burnt color channels"
+      nan_output: "NaN or all-black/constant image output"

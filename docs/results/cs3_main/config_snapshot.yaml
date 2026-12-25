@@ -1,0 +1,58 @@
+benchmark:
+  name: "cs3_main"
+  seeds: [42, 1234]
+  prompts_per_category: 2
+  resolution: 512
+  batch_size: 1
+  quality_pass:
+    enabled: true
+    models: [biggan_deep_256, sd15, sdxl_turbo]
+    profiles:
+      sd15: [P2]
+      sdxl_turbo: [P3]
+      biggan_deep_256: [P1]
+    steps:
+      sd15: 25
+      sdxl_turbo: 2
+    cfg:
+      sd15: 7.5
+      sdxl_turbo: 0.0
+    scheduler:
+      sd15: dpmpp_2m
+    truncation: 0.6
+  latency_pass:
+    enabled: true
+    category: architecture
+    models: [sd15, biggan_deep_256, sdxl_turbo]
+    profiles:
+      sd15: [P0, P1b, P1, P2]
+      biggan_deep_256: [P0, P1]
+      sdxl_turbo: [P2, P3]
+    warmup: 2
+    repeats: 5
+    cooldown_s: 20
+    steps:
+      sd15: 25
+      sdxl_turbo: 2
+  ablations:
+    cfg_sweep:
+      model: sd15
+      values: [1, 3, 5, 7.5, 10, 15]
+      category: wildlife_landscape
+    scheduler_cmp:
+      model: sd15
+      schedulers: [ddim, euler_a, dpmpp_2m]
+      steps: [10, 20, 30]
+    truncation_sweep:
+      model: biggan_deep_256
+      psi: [0.2, 0.4, 0.6, 0.8, 1.0]
+      samples_per_psi: 8
+    step_sweep_turbo:
+      model: sdxl_turbo
+      steps: [1, 2, 4]
+  vae_pass:
+    enabled: true
+    noise_sigmas: [0, 0.1, 0.25, 0.5, 1.0, 1.5]
+    images: 5
+  output_dir: docs/results/cs3_main
+  fail_fast: false
