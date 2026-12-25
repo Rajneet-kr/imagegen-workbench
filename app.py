@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import os
 from pathlib import Path
 
@@ -145,12 +146,42 @@ def create_services(
     )
 
 
-def main() -> None:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """Parse CLI launch flags while preserving local default behavior."""
+    parser = argparse.ArgumentParser(description="Launch ImageGen Workbench (Gradio 6).")
+    parser.add_argument(
+        "--share",
+        action="store_true",
+        help="Create a public Gradio share link (useful on Google Colab).",
+    )
+    parser.add_argument(
+        "--server-name",
+        type=str,
+        default="127.0.0.1",
+        help="Host interface to bind the Gradio server.",
+    )
+    parser.add_argument(
+        "--server-port",
+        type=int,
+        default=7860,
+        help="TCP port for the Gradio server.",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> None:
     """Build workbench and launch Gradio 6 server."""
+    args = parse_args(argv)
     configure_logging()
     services = create_services()
     demo = build_app(services)
-    demo.launch(theme=WORKBENCH_THEME, css=WORKBENCH_CSS)
+    demo.launch(
+        share=args.share,
+        server_name=args.server_name,
+        server_port=args.server_port,
+        theme=WORKBENCH_THEME,
+        css=WORKBENCH_CSS,
+    )
 
 
 if __name__ == "__main__":

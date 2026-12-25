@@ -1,5 +1,7 @@
 # ImageGen Workbench
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Rajneet-kr/imagegen-workbench/blob/main/colab_launcher.ipynb)
+
 A local-first **Generative AI Synthesis & Defect Analysis Workbench** built with PyTorch, Hugging Face `diffusers`, and Gradio 6, engineered and benchmarked on an **8 GB NVIDIA GeForce RTX 4060 Laptop GPU** under Windows 11 WDDM.
 
 ---
@@ -46,7 +48,10 @@ Visual charts and raw tables are saved in [`docs/results/cs3_main/`](docs/result
 
 ## 3. Reproducible Setup Instructions
 
-### Prerequisites
+### Run Free on Google Colab (T4 GPU)
+Click the **Open in Colab** badge at the top of this README (or open [`colab_launcher.ipynb`](colab_launcher.ipynb)), select **Runtime -> Change runtime type -> T4 GPU**, and run the 3 code cells to launch the workbench with a public `*.gradio.live` URL.
+
+### Prerequisites (Local Windows)
 - Windows 10/11 with an NVIDIA GPU (Driver >= 560+ / CUDA 13.0+ wheel support; tested on Driver `610.91`)
 - Python `3.12`
 - Do **not** install system CUDA toolkit, Triton, or `xformers` (PyTorch built-in SDPA `AttnProcessor2_0` is used natively on Windows).
